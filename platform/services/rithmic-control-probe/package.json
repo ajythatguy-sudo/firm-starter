@@ -1,0 +1,20 @@
+{
+  "name": "pilot-rithmic-control-probe",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Inert scaffold for a future vendor-confirmed Rithmic current-state probe",
+  "type": "commonjs",
+  "main": "dist/src/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/src/index.js",
+    "test": "npm run build && node --test dist/tests/server.test.js"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

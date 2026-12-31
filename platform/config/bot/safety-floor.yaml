@@ -1,0 +1,28 @@
+paths_blocked:
+
+  - .next/**
+  - node_modules/**
+  - package-lock.json
+  - yarn.lock
+  - pnpm-lock.yaml
+
+  - .env
+  - .env.*
+  - .vercel/**
+
+  - .git/**
+  - .gitignore
+  - .github/**
+
+  - CLAUDE.md
+  - TECHNICAL_DOCUMENTATION.md
+  - README.md
+  - docs/AI_PIPELINE_*.md
+
+  - config/bot/**
+  - vitest.config.ts
+  - vercel.json
+
+  - migrations/**
+
+  - .github/workflows/**

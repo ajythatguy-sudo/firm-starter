@@ -1,0 +1,62 @@
+
+
+.hv4-faq-page main {
+  position: relative;
+  z-index: 1;
+}
+
+.hv4-faq-page .hv4-faq-head {
+  padding: 128px 16px 8px;
+}
+@media (min-width: 640px) {
+  .hv4-faq-page .hv4-faq-head {
+    padding: 152px 24px 12px;
+  }
+}
+
+.hv4-faq-page .hv4-faq-body #faq {
+  padding-top: 24px;
+}
+@media (min-width: 640px) {
+  .hv4-faq-page .hv4-faq-body #faq {
+    padding-top: 36px;
+  }
+}
+
+.hv4-faq-page .hv4-faq-cta {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 16px 96px;
+  text-align: center;
+}
+@media (min-width: 640px) {
+  .hv4-faq-page .hv4-faq-cta {
+    padding: 0 24px 120px;
+  }
+}
+.hv4-faq-page .hv4-faq-cta-inner {
+  border-radius: 20px;
+  padding: 28px 24px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(220, 20, 60, 0.22);
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 24px 60px -28px rgba(0, 0, 0, 0.8);
+}
+.hv4-faq-page .hv4-faq-cta-title {
+  margin: 0 0 8px;
+  font-size: clamp(18px, 3vw, 22px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+.hv4-faq-page .hv4-faq-cta-sub {
+  margin: 0 0 18px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--hv3-muted);
+}

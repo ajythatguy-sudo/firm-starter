@@ -1,0 +1,52 @@
+tiers:
+  - name: HIGH
+    description: Money flow, auth, webhooks, vendor-API integration, schema
+    paths:
+      - src/lib/db.ts
+      - src/lib/order-completion.ts
+      - src/lib/authnet.ts
+      - src/lib/auth.ts
+      - src/lib/instasettle.ts
+      - src/lib/crypto-payments.ts
+      - src/lib/volumetrica.ts
+      - src/lib/auto-activate.ts
+      - src/lib/mercury-read.ts
+      - src/app/api/webhooks/**
+      - src/app/api/payouts/**
+      - src/app/api/checkout/**
+      - src/app/api/auth/**
+      - src/app/api/admin/payouts/**
+      - src/app/api/cron/process-provisioning/**
+    min_approvals: 2
+    max_diff_loc: 100
+    max_diff_files: 1
+    rules_to_quote_inline:
+      - hard_rule_authnet_refid_20_chars
+      - hard_rule_pci_scope
+      - hard_rule_ensure_schema_wiring
+      - hard_rule_no_real_transactions_in_tests
+      - hard_rule_idempotent_writes
+      - hard_rule_8020_split
+
+  - name: MEDIUM
+    description: API routes, library code outside the money flow
+    paths:
+      - src/app/api/**
+      - src/lib/**
+      - src/middleware.ts
+    min_approvals: 1
+    max_diff_loc: 200
+    max_diff_files: 2
+    rules_to_quote_inline:
+      - hard_rule_idempotent_writes
+
+  - name: LOW
+    description: UI, content, components — bug-fixes here can't break revenue
+    paths:
+      - src/app/**/*.tsx
+      - src/components/**
+      - src/app/**/*.css
+    min_approvals: 1
+    max_diff_loc: 250
+    max_diff_files: 3
+    rules_to_quote_inline: []

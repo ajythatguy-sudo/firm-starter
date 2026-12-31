@@ -1,0 +1,133 @@
+hard_block:
+
+  affiliate_request:
+    text: |
+      Thanks for your interest in the Pilot affiliate program! Affiliate
+      applications are handled over email — send a note to
+      support@example.com with your name, your socials
+      (X / Instagram / YouTube), and your community size if you run one.
+      The team reviews these directly and will follow up with next steps.
+
+  collab_request:
+    text: |
+      Collab and partnership inquiries: please email support@example.com
+      with your audience size, what you're proposing, and a 2-3 sentence pitch.
+
+      Want a human? Reply with the word "agent".
+
+  free_account_request:
+    text: |
+      We don't issue free accounts. Active discounts are listed at
+      https://example.com/#pricing — including any current promo codes.
+
+      Want a human? Reply with the word "agent".
+
+  discount_request:
+    text: |
+      Current discounts and promo codes are listed at https://example.com/#pricing.
+      We don't issue private discount codes by request.
+
+      Want a human? Reply with the word "agent".
+
+  giveaway_request:
+    text: |
+      Giveaway entry rules and timing are at https://example.com/giveaway.
+      Entry is automatic when you purchase with the active promo code listed there.
+
+      Want a human? Reply with the word "agent".
+
+  deepcharts_access_question:
+    text: |
+      Good news — you don't need to clear that error to start trading.
+      **DeepCharts Web is already available** in your dashboard's left
+      sidebar (look for **DeepCharts** in the page tabs on the left).
+      Click it to open the platform directly — no separate download needed.
+
+      The "User Exists / Code 0 / 500 Volumetrica Action" error is from
+      Volumetrica's onboarding flow trying to re-create an account that
+      already exists for you. It's non-fatal and doesn't block trading.
+
+      First time you open DeepCharts you'll be prompted to sign the dxFeed
+      market-data agreement — sign that and you're good to go. The
+      Deepdom L2/DOM upgrade is separate and only needed if you want
+      Depth-of-Market view; it's at Dashboard → Upgrades.
+
+      Want a human? Reply with the word "agent".
+
+  purchase_not_provisioned:
+    text: |
+      Card purchases are processed by Authorize.net and your account is
+      provisioned automatically — usually within 1-2 minutes of payment
+      (our provisioning job runs every minute). Wise is only used for
+      PAYOUTS and has nothing to do with purchases.
+
+      If your account isn't in the dashboard after ~10 minutes:
+      1. Check your email for the credentials/provisioning email.
+      2. Confirm the charge actually went through — a declined card shows
+         "transaction declined" at checkout, and no charge means no account.
+      3. Reply here with your purchase email and we'll check the order.
+
+      Want a human? Reply with the word "agent".
+
+  wrong_dxfeed_certification:
+    text: |
+      Got it — sounds like you selected the wrong option (PRO vs Non-Professional)
+      on the Volumetrica market data agreement during onboarding. Good news: this
+      is a quick fix, no refund needed.
+
+      Here's what happens next:
+      1. A teammate will reset your dxFeed market data agreement on Volumetrica's
+         side. (Takes ~30 seconds on our end.)
+      2. The next time you log into the trading platform, you'll be prompted to
+         re-sign the agreement and you can pick Non-Professional this time.
+      3. Your account, balance, and trading history are NOT affected — only the
+         data-agreement is reset.
+
+      I've flagged this for the team. You should be re-prompted within the next
+      couple hours. If you don't see the prompt by tomorrow, reply here and we'll
+      double-check.
+
+faq_unknown:
+
+  text: |
+    I'm not sure about that one. Hang tight — a teammate will reply shortly.
+
+bug_acknowledgment:
+
+  text: |
+    Got it — I've logged this and the team is investigating. You'll hear
+    back here once a fix is deployed (usually within a few minutes to a
+    couple of hours).
+
+    While you wait, you might find what you need faster:
+      • FAQ: https://example.com/#faq
+      • Discord support: https://example.com/support
+
+bug_fix_deployed:
+
+  text: |
+    Update: a fix for what you reported just deployed. Could you give it
+    another try?
+
+    Reply EXACTLY one of:
+      • "fixed"        — if it's working now
+      • "still broken" — if the same issue is still happening
+
+    Anything else gets routed to a human teammate. For unrelated
+    questions, the FAQ is at https://example.com/#faq.
+
+bug_fix_failed:
+
+  text: |
+    I wasn't able to ship a fix for this automatically. A human teammate
+    has been pinged and will follow up directly. Sorry for the wait.
+
+    If you need an answer in the meantime, the FAQ is at
+    https://example.com/#faq and Discord support at
+    https://example.com/support.
+
+agent_handoff:
+
+  text: |
+    Got it — flagging this for a human teammate. Someone will reply within
+    a few hours during business hours.

@@ -1,0 +1,88 @@
+ci_required_checks:
+  - build
+  - test
+  - identity-rehearsal-pg17
+
+proposals_channel_env: DISCORD_PROPOSALS_CHANNEL_ID
+
+admin_discord_ids_env: ADMIN_DISCORD_USER_IDS
+
+proposal_re_dm_hours: 12
+
+proposal_alert_hours: 18
+
+proposal_expiry_hours: 24
+
+canary_interval_minutes: 5
+canary_alert_after_minutes: 15
+
+auto_iterate_on_still_broken: false
+
+verify_loop_surfaces:
+  - discord_dm
+  - gmail_thread_reply
+  - dashboard_toast_on_next_visit
+  - chat_widget_inline
+
+auto_fix_enabled: false
+
+auto_merge_after_approval: false
+
+payout_auto_eval_enabled: false
+
+confirmed_fraud_auto_finalize_enabled: false
+
+wc_t1_reeval_enabled: false
+
+wc_request_balance_reset_enabled: false
+
+wc_payout_risk_reset_v2_enabled: false
+
+payout_model_flag_policy:
+  bot_rule_key: bot_like_execution
+  require_server_rule_for_hard_flags: true
+
+mercury_send_enabled: false
+
+auto_vol_reset_enabled: false
+
+wise_send_enabled: false
+
+manual_propose_enabled: false
+
+payout_vol_cycle_close_mode: reset
+
+mae_reconstruction_mode: enforcing
+
+redis_consumer_enabled: false
+
+email_error_alerts_enabled: false
+email_fix_deployed_enabled: false
+
+legal_escalation_alerts_enabled: false
+
+ignored_sender_domains:
+  - authorize.net
+
+  - mercury.com
+
+  - mercurybank.com
+
+  - vercel.com
+
+  - github.com
+
+  - notifications.github.com
+  - resend.com
+
+  - googleapis.com
+
+  - google.com
+
+  - mailer-daemon.googlemail.com
+  - postmaster.googlemail.com
+
+ignored_sender_addresses:
+  - noreply@example.com
+
+  - support@example.com

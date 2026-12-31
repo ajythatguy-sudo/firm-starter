@@ -1,0 +1,160 @@
+categories:
+  - name: technical_error
+    description: |
+      User is reporting that THE WEBSITE OR APP is throwing a technical
+      error — page crashed, 500 / 502 / 503 / 504 HTTP error, "internal
+      server error", "something went wrong" screen, can't load the
+      dashboard / checkout / login / sign-up page, infinite spinner,
+      white screen, "failed to fetch", stack trace pasted in. Also
+      catches "the platform is down", "API is broken", vendor outages
+      (Volumetrica / DeepCharts / DeepDom / dxFeed not
+      working). DO NOT use this for trading-account issues like "my
+      account is disabled" or "I passed but haven't been funded" — those
+      go in `account_status`. DO use this for the website / app /
+      vendor-integration failures. Bot escalates immediately to a human
+      and sends no AI reply.
+    action: escalate_human
+
+  - name: bug_report
+    description: |
+      User reports something not working — error message, page won't load,
+      payment failed, button does nothing, dashboard shows wrong number, etc.
+    action: route_to_fix_loop
+
+  - name: payout_question
+    description: |
+      Questions about how/when payouts work — minimum, maximum, profit split,
+      how many trading days, when does the cycle reset, when will I get paid.
+    action: faq_reply
+
+  - name: rules_question
+    description: |
+      Questions about trading rules — daily loss, drawdown, overnight holds,
+      copy trading, etc.
+    action: faq_reply
+
+  - name: account_status
+    description: |
+      "Why is my account disabled?" "What does PropfirmOnHold mean?"
+      "I passed but haven't been funded yet."
+    action: faq_reply
+
+  - name: kyc_question
+    description: KYC verification, ID upload, age requirement, where to start.
+    action: faq_reply
+
+  - name: password_reset_request
+    description: |
+      User says they can't log in, forgot their password, need a password
+      reset, didn't get the welcome email, lost access to their account,
+      or just want a sign-in link FOR THE TRADER PORTAL (example.com).
+      Examples: "I can't log in", "forgot my password", "send me a reset
+      link", "I never got the welcome email", "magic link please". The
+      bot issues a 15-minute one-time sign-in link to the email on file
+      and replies that it's been sent. If the email/Discord user isn't
+      recognized, the bot says so and escalates to a human.
+      NOT THIS category if the message mentions "trading", "Volumetrica",
+      "Vol", "DeepCharts", "Deepdom", "DxFeed", or "platform" —
+      that's resend_credentials_request (Vol platform creds).
+    action: password_reset
+
+  - name: resend_credentials_request
+    description: |
+      User asks for their TRADING PLATFORM (Volumetrica / DeepCharts /
+      Deepdom / DxFeed) credentials — distinct from the trader-portal
+      sign-in. Examples: "resend my credentials", "what's my vol
+      password", "send me my trading login", "I forgot my deepcharts
+      password", "lost my vol creds", "platform login please". The bot
+      mirrors the admin Tools-tab "Resend original credentials"
+      button — re-emails the stored Volumetrica password to the user's
+      on-file email. No rotation; if no password is stored, escalates
+      to a human (admin must use Reset Pass to rotate). Rate-limited
+      3 per user / 24h.
+    action: resend_credentials
+
+  - name: pricing_question
+    description: How much does X cost, what's the difference between plans.
+    action: faq_reply
+
+  - name: deepcharts_access_question
+    description: |
+      User can't find DeepCharts, can't sign the Deepdom platform
+      agreement, gets a 500 / "User Exists" / "Code 0" / Volumetrica
+      action error trying to accept the platform agreement, asks how
+      to download Deepdom or DeepCharts, asks where the trading
+      platform is, or asks if they can start trading without finishing
+      some Volumetrica onboarding step. Examples: "trying to accept
+      the contract for deepdom but it says 500 error", "where do I
+      download deepcharts", "User Exists code 0", "platform agreement
+      keeps failing", "do I need to sign deepdom to start trading".
+      Common cause: Volumetrica's onboarding flow throws a non-fatal
+      error trying to re-create an already-existing user — the trader
+      does NOT need to clear it to start trading, DeepCharts Web is
+      already available in the dashboard sidebar.
+    action: hard_block
+
+  - name: wrong_dxfeed_certification
+    description: |
+      User says they wrongly selected PRO (or "Professional") on the
+      Volumetrica market data agreement and need to re-sign as
+      Non-Professional (NoPRO). Examples: "I clicked Pro by mistake",
+      "I selected Professional but I'm a retail trader", "the dxfeed
+      agreement asked if I'm professional and I picked the wrong one",
+      "I need to redo the market data agreement". This is NOT a
+      refund — it's an admin reset of their dxFeed onboarding so they
+      get prompted to re-sign on next login. Bot replies with canned
+      text that explains; admin triggers the actual reset via the
+      admin user-detail page.
+    action: hard_block
+
+  - name: affiliate_request
+    description: |
+      User wants to become an affiliate, asks about the affiliate program,
+      requests an affiliate link.
+    action: hard_block
+
+  - name: collab_request
+    description: Sponsorship, content creation, podcast invites, partnerships.
+    action: hard_block
+
+  - name: free_account_request
+    description: User asks for a comp / free / sponsored account.
+    action: hard_block
+
+  - name: discount_request
+    description: User asks for a private discount code or pricing exception.
+    action: hard_block
+
+  - name: giveaway_request
+    description: Questions about entering / winning the giveaway.
+    action: hard_block
+
+  - name: complaint
+    description: |
+      User is upset, wants a refund, threatens chargeback, accuses us of
+      something. ALWAYS escalate to a human, never autoreply.
+    action: escalate_human
+
+  - name: legal_question
+    description: |
+      ANY message hinting at legal action, regulatory threat, or attorney
+      involvement. Includes:
+        - explicit threats: "I'll sue", "see you in court", "filing a
+          lawsuit", "taking legal action", "my attorney will contact you"
+        - lawyer / firm references: "my lawyer says", "spoke with counsel",
+          "law firm representing me"
+        - regulator references: "reporting to CFTC", "NFA complaint",
+          "FTC", "BBB", "state AG", "consumer protection"
+        - statutory / contract language: "breach of contract", "violates
+          T&C", "consumer rights", "deceptive practices"
+        - a chargeback threat that ALSO mentions lawyer or court (a plain
+          chargeback threat without legal language is `complaint`).
+      ALWAYS escalate to a human, never autoreply. The pipeline also fires
+      a Discord alert into #claude-proposals so the team sees it in real
+      time — see legal_escalation_alerts_enabled in bot-policy.yaml.
+    action: escalate_human
+
+  - name: unknown
+    description: |
+      Doesn't fit any of the above OR classifier confidence < 0.6.
+    action: faq_reply

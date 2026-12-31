@@ -1,0 +1,177 @@
+
+
+.rules-skin {
+  --rs-ink: #f4f4f6;
+  --rs-muted: rgba(244, 244, 246, 0.74);
+  --rs-faint: rgba(244, 244, 246, 0.56);
+  --rs-crimson: #dc143c;
+  --rs-crimson-soft: #ff4d6d;
+  --rs-crimson-deep: #c41e1e;
+  --rs-emerald: #34d399;
+  --rs-amber: #f5b84b;
+  --rs-line: rgba(255, 255, 255, 0.09);
+  --rs-glass: rgba(255, 255, 255, 0.045);
+  --rs-glass-2: rgba(255, 255, 255, 0.07);
+  --rs-surface: rgba(16, 14, 19, 0.66);
+  --rs-glow-red: 0 0 28px -2px rgba(220, 20, 60, 0.5);
+  color: var(--rs-ink);
+}
+
+.rules-skin .min-h-screen,
+.rules-skin .bg-gradient-to-br {
+  background: transparent !important;
+}
+
+.rules-skin .glass-strong,
+.rules-skin .card {
+  background: var(--rs-surface) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--rs-line) !important;
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.05) inset,
+    0 30px 80px -30px rgba(0, 0, 0, 0.8),
+    0 0 0 1px rgba(220, 20, 60, 0.06) !important;
+}
+.rules-skin .glass-strong:hover { transform: none !important; }
+.rules-skin .rounded-2xl { border-radius: 22px !important; }
+.rules-skin .rounded-xl { border-radius: 16px !important; }
+.rules-skin .rounded-lg { border-radius: 14px !important; }
+
+.rules-skin h1,
+.rules-skin h2,
+.rules-skin h3,
+.rules-skin h4,
+.rules-skin h5 {
+  color: var(--rs-ink) !important;
+  letter-spacing: -0.01em;
+}
+.rules-skin h1 {
+  letter-spacing: -0.02em;
+  background: linear-gradient(100deg, #ffffff 0%, #ffd7df 55%, #ff90a4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent !important;
+}
+
+.rules-skin .text-slate-900,
+.rules-skin .text-slate-800,
+.rules-skin .text-slate-700,
+.rules-skin .text-gray-900,
+.rules-skin .text-gray-800,
+.rules-skin .text-gray-700 {
+  color: var(--rs-ink) !important;
+}
+.rules-skin .text-slate-600,
+.rules-skin .text-slate-500,
+.rules-skin .text-slate-400,
+.rules-skin .text-gray-600,
+.rules-skin .text-gray-500,
+.rules-skin .text-gray-400 {
+  color: var(--rs-faint) !important;
+}
+.rules-skin strong { color: var(--rs-ink) !important; }
+.rules-skin .font-mono { color: var(--rs-ink) !important; }
+
+.rules-skin .text-emerald-600,
+.rules-skin .text-emerald-700 { color: var(--rs-emerald) !important; }
+.rules-skin .text-red-600,
+.rules-skin .text-red-700 { color: var(--rs-crimson-soft) !important; }
+.rules-skin .text-amber-600,
+.rules-skin .text-amber-700,
+.rules-skin .text-amber-900 { color: #ffd591 !important; }
+
+.rules-skin .text-blue-900,
+.rules-skin .text-blue-800 { color: var(--rs-ink) !important; }
+
+.rules-skin .border-black\/10,
+.rules-skin .border-b-2,
+.rules-skin .divide-black\/8 > :not([hidden]) ~ :not([hidden]),
+.rules-skin .border-slate-200,
+.rules-skin .border-t { border-color: var(--rs-line) !important; }
+.rules-skin table thead tr { border-color: rgba(220, 20, 60, 0.3) !important; }
+
+.rules-skin .bg-slate-100 {
+  background: var(--rs-glass) !important;
+  border: 1px solid var(--rs-line);
+}
+.rules-skin .bg-slate-100 .bg-white {
+  background: rgba(220, 20, 60, 0.16) !important;
+  color: #fff !important;
+}
+.rules-skin .bg-slate-100 .text-\[\#DC143C\] { color: #fff !important; }
+
+.rules-skin .bg-slate-50,
+.rules-skin .bg-slate-100,
+.rules-skin .bg-gray-50,
+.rules-skin .bg-white\/50 {
+  background: var(--rs-glass) !important;
+  border-color: var(--rs-line) !important;
+  color: var(--rs-ink) !important;
+}
+.rules-skin .bg-white\/80:hover { background: var(--rs-glass-2) !important; }
+
+.rules-skin .bg-emerald-50 {
+  background: rgba(52, 211, 153, 0.10) !important;
+  border-color: rgba(52, 211, 153, 0.4) !important;
+}
+.rules-skin .bg-red-50,
+.rules-skin .bg-red-500\/10,
+.rules-skin .bg-red-500\/5 {
+  background: rgba(220, 20, 60, 0.10) !important;
+  border-color: rgba(220, 20, 60, 0.45) !important;
+  box-shadow: var(--rs-glow-red);
+}
+.rules-skin .text-red-700 { color: #ffc2cd !important; }
+.rules-skin .bg-amber-50,
+.rules-skin .bg-amber-500\/10 {
+  background: rgba(245, 184, 75, 0.10) !important;
+  border-color: rgba(245, 184, 75, 0.42) !important;
+}
+
+.rules-skin .bg-blue-50 {
+  background: var(--rs-glass) !important;
+  border-color: var(--rs-line) !important;
+}
+.rules-skin .bg-white {
+  background: var(--rs-glass) !important;
+  color: var(--rs-ink) !important;
+}
+
+.rules-skin .border-red-200,
+.rules-skin .border-red-300,
+.rules-skin .border-red-500\/20,
+.rules-skin .border-red-500\/30 { border-color: rgba(220, 20, 60, 0.5) !important; }
+.rules-skin .border-emerald-200 { border-color: rgba(52, 211, 153, 0.4) !important; }
+.rules-skin .border-amber-200 { border-color: rgba(245, 184, 75, 0.45) !important; }
+.rules-skin .border-blue-200,
+.rules-skin .border-blue-500\/20 { border-color: var(--rs-line) !important; }
+
+.rules-skin .from-primary\/10,
+.rules-skin .to-primary\/5 {  }
+.rules-skin .border-primary\/30 { border-color: rgba(220, 20, 60, 0.4) !important; }
+
+.rules-skin .bg-gradient-to-br.from-\[\#DC143C\] {
+  box-shadow: 0 0 22px -4px rgba(220, 20, 60, 0.6) !important;
+}
+
+.rules-skin a,
+.rules-skin .text-\[\#DC143C\] {
+  color: var(--rs-crimson-soft) !important;
+  transition: color 0.18s ease;
+}
+.rules-skin a:hover { color: #ffd7df !important; }
+.rules-skin a:focus-visible,
+.rules-skin button:focus-visible {
+  outline: 2px solid var(--rs-crimson-soft);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@media (max-width: 640px) {
+  .rules-skin h1 { font-size: 1.85rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rules-skin * { animation: none !important; transition: none !important; }
+}

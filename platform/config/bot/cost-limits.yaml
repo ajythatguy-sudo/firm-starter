@@ -1,0 +1,47 @@
+daily_usd_cap: 200
+
+per_signature_cooldown_minutes: 60
+
+soft_iteration_warn: 5
+
+max_iterations_per_bug: 10
+
+email_per_sender_24h: 5
+email_per_domain_24h: 50
+email_global_24h: 200
+
+models:
+  classifier: claude-opus-4-8
+  safety_filter: claude-opus-4-8
+  bug_reply_interpreter: claude-opus-4-8
+
+  faq_replier: claude-opus-4-8
+  email_autoreply: claude-opus-4-8
+
+  site_chat: claude-opus-4-8
+
+  code_fix_agent: claude-opus-4-7
+
+  error_alert_classifier: claude-haiku-4-5-20251001
+
+  payout_evaluator: claude-sonnet-5
+
+  growth_forecaster: claude-opus-4-7
+
+  business_health: claude-opus-4-7
+
+  admin_chat: claude-opus-4-8
+
+  investigator: claude-opus-4-7
+
+  staff_rater: claude-opus-4-8
+
+pricing_per_mtok:
+  claude-haiku-4-5-20251001: { input: 1.0, output: 5.0 }
+  claude-sonnet-4-5-20250929: { input: 3.0, output: 15.0 }
+  claude-sonnet-4-6: { input: 3.0, output: 15.0 }
+
+  claude-sonnet-5: { input: 3.0, output: 15.0 }
+  claude-opus-4-5-20250929: { input: 15.0, output: 75.0 }
+  claude-opus-4-7: { input: 15.0, output: 75.0 }
+  claude-opus-4-8: { input: 15.0, output: 75.0 }
