@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#112622">
+  <title>Operations</title>
+  <link rel="stylesheet" href="/app.css">
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <script src="/app.js" type="module"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div id="shell">
+    <button id="scrim" type="button" aria-label="Close navigation" hidden></button>
+    <aside id="rail" aria-label="Workspace">
+      <div class="brand"><img src="/mark.svg" width="34" height="34" alt=""><span id="brand"></span></div>
+      <div id="switcher"></div>
+      <nav id="nav" aria-label="Main"></nav>
+      <div id="identity"></div>
+    </aside>
+    <div id="workspace">
+      <header id="bar"></header>
+      <main id="main" tabindex="-1">
+        <section id="loading" aria-live="polite">Opening workspace…</section>
+        <noscript>Enable JavaScript to open the dashboard.</noscript>
+      </main>
+    </div>
+  </div>
+  <dialog id="dialog" aria-labelledby="dialogtitle"></dialog>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

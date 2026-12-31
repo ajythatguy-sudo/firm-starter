@@ -1,0 +1,17 @@
+.env
+.env.*
+*.pem
+*.pfx
+*.key
+*.sqlite*
+*.db
+*.log
+.DS_Store
+node_modules/
+.next/
+.vercel/
+data/
+coverage/
+dist/
+*.tsbuildinfo
+next-env.d.ts

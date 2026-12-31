@@ -1,0 +1,10 @@
+{
+  "name": "firm-starter",
+  "version": "1.0.0",
+  "license": "MIT",
+  "private": true,
+  "type":"module",
+  "description":"Local futures evaluation simulator and operator console",
+  "engines":{"node":">=22.13.0"},
+  "scripts":{"start":"node server.mjs","test":"node --test test/*.test.mjs"}
+}
