@@ -4,6 +4,14 @@
 
 [Download the project](https://github.com/ajythatguy-sudo/firm-starter/archive/refs/heads/main.zip) · [Operator handbook](docs/Firm-Starter-Handbook.pdf) · [Developer reference](docs/Firm-Starter-Reference.pdf) · [Explore the platform](platform/)
 
+## Why I built this
+
+I co-founded a futures trading firm and built the software that ran it. We generated **$777,000 in revenue in under six months**. The business ultimately failed, and we shut it down.
+
+One problem I still think about is what happens when a trader asks for a payout and the numbers don’t agree. At the firm, I had to reconstruct profit and loss from individual trades after older events expired from a cache. I checked the result against the broker’s balance and made the source of each calculation visible to the person reviewing the request.
+
+I built Firm Starter so you can try that kind of investigation yourself. The demo uses fictional accounts and trades. Start with the two payout requests below and see why one can move forward while the other needs a closer look.
+
 ## Start in 60 seconds
 
 Download and unzip the project. Open **[Pilot-Firm-Demo.html](Pilot-Firm-Demo.html)** locally in your browser. The single file includes the interface and fictional records. It runs offline. Reload the page to restore the opening state.
